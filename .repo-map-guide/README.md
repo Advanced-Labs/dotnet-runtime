@@ -28,6 +28,13 @@ This comprehensive guide maps the entire .NET Runtime repository, providing:
 10. **[09-Contribution-Workflows.md](09-Contribution-Workflows.md)** - Common development tasks
 11. **[10-Architecture-Concepts.md](10-Architecture-Concepts.md)** - Key architectural patterns and principles
 
+### Advanced Integration Guides
+
+12. **[11-Major-Subsystem-Integration.md](11-Major-Subsystem-Integration.md)** - How to add GC-scale systems: exact integration points
+13. **[12-Component-Dependencies.md](12-Component-Dependencies.md)** - Component interaction matrix and dependency analysis
+14. **[13-Modification-Impact-Zones.md](13-Modification-Impact-Zones.md)** - Understanding ripple effects of code changes
+15. **[14-Extension-Points-Catalog.md](14-Extension-Points-Catalog.md)** - Where the runtime is designed to be extended
+
 ## Quick Start
 
 ### I want to modify...
@@ -63,6 +70,10 @@ This comprehensive guide maps the entire .NET Runtime repository, providing:
 | Add a new library | [04-Libraries-Guide.md](04-Libraries-Guide.md) |
 | Port to a new architecture | [02-CoreCLR-Guide.md](02-CoreCLR-Guide.md), [10-Architecture-Concepts.md](10-Architecture-Concepts.md) |
 | Add diagnostic features | [08-Feature-Location-Reference.md](08-Feature-Location-Reference.md) |
+| Add a major new subsystem | [11-Major-Subsystem-Integration.md](11-Major-Subsystem-Integration.md) |
+| Understand component dependencies | [12-Component-Dependencies.md](12-Component-Dependencies.md) |
+| Assess impact of my changes | [13-Modification-Impact-Zones.md](13-Modification-Impact-Zones.md) |
+| Find where to hook/extend runtime | [14-Extension-Points-Catalog.md](14-Extension-Points-Catalog.md) |
 
 ## Repository Statistics
 
@@ -101,6 +112,42 @@ This comprehensive guide maps the entire .NET Runtime repository, providing:
 2. **Use the feature reference** - [08-Feature-Location-Reference.md](08-Feature-Location-Reference.md) for quick lookups
 3. **Deep dive by component** - Use guides 02-07 for detailed information
 4. **Follow workflows** - [09-Contribution-Workflows.md](09-Contribution-Workflows.md) for practical tasks
+5. **For major changes** - Use advanced guides (11-14) to understand integration points and impact
+
+## When to Use Advanced Guides
+
+### Use Basic Guides (01-10) When:
+- Learning the repository structure
+- Finding where features are implemented
+- Making localized changes (bug fixes, optimizations)
+- Adding standard features (new library, new API)
+- Following established patterns
+
+### Use Advanced Guides (11-14) When:
+- **Adding major subsystems** (like a new GC, JIT, or memory manager)
+  → See [11-Major-Subsystem-Integration.md](11-Major-Subsystem-Integration.md)
+
+- **Understanding cross-component interactions** (how VM, JIT, GC coordinate)
+  → See [12-Component-Dependencies.md](12-Component-Dependencies.md)
+
+- **Assessing change impact** (will my change break other components?)
+  → See [13-Modification-Impact-Zones.md](13-Modification-Impact-Zones.md)
+
+- **Finding extension points** (where can I hook into the runtime?)
+  → See [14-Extension-Points-Catalog.md](14-Extension-Points-Catalog.md)
+
+**Key Insight from Advanced Guides:**
+
+The advanced guides answer the question: *"If we wanted to add systems like the GC but having other concerns in how those augment the platform, how much would we know in which files and systems and types exactly to work with/around/into?"*
+
+**Answer:** About **80-90% of integration points can be enumerated precisely**:
+- ✅ Exact interfaces to implement (~5-10 files)
+- ✅ Exact VM integration points (~10-20 files)
+- ✅ Exact JIT codegen files (~4-6 per architecture)
+- ✅ Configuration and diagnostics files (~5-10 files)
+- ⚠️ Some discovery needed for: bit layouts, performance implications, edge cases
+
+For a GC-scale subsystem: expect to touch **~30-50 files** total (out of 10,000+ in repo).
 
 ## Additional Resources
 
